@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AGROSELECT 360 – Reclutamiento de Personal de Campo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AGROSELECT 360 es una plataforma especializada en reclutamiento de personal de campo para cultivos como mandarina, palta y arándano." />
+  <!-- Tipografía llamativa y profesional -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #3b5d50;         /* verde oliva suave */
+      --primary-soft: #7aa391;
+      --accent: #c9934a;          /* tono tierra / mandarina suave */
+      --bg: #f4f1ea;              /* beige neutro */
+      --bg-card: #ffffff;
+      --text: #283340;
+      --muted: #7a808a;
+      --border-soft: #e0ddd5;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --radius-xl: 18px;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e2efe9 0, var(--bg) 30%, #e9e3d7 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    /* Animaciones base */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSoft {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulseUnderline {
+      0%, 100% { width: 32px; }
+      50% { width: 60px; }
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 12px 28px rgba(59, 93, 80, 0.5);
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    .logo-text-title {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-text-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.18s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a:hover::after {
+      width: 16px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition:
+        transform 0.14s ease,
+        box-shadow 0.14s ease,
+        background 0.14s ease,
+        color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2b4138);
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(59, 93, 80, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(59, 93, 80, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--primary);
+      border: 1px solid rgba(213, 209, 199, 0.9);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+
+    .hero-copy {
+      padding: 10px 0;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      background: rgba(122, 163, 145, 0.12);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 163, 145, 0.6);
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    h1 span {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+    }
+
+    h1 span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(201, 147, 74, 0.7);
+      animation: pulseUnderline 2.4s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--primary);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 18px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      min-width: 150px;
+      border: 1px solid rgba(224, 221, 213, 0.9);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    /* PANEL HERO DERECHO (mini dashboard) */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(224, 221, 213, 0.9);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.9s ease-out;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-panel-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.9);
+      color: var(--muted);
+    }
+
+    .pipeline {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pipeline-step {
+      position: relative;
+      padding: 10px 10px 10px 26px;
+      border-radius: 14px;
+      background: rgba(248, 246, 241, 0.98);
+      font-size: 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(224, 221, 213, 0.9);
+    }
+
+    .pipeline-step::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+    }
+
+    .pipeline-step span {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: var(--primary);
+    }
+
+    .small-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .panel-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+
+    .metric-card {
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(252, 251, 248, 0.95);
+      border: 1px solid rgba(224, 221, 213, 0.9);
+    }
+
+    .metric-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .metric-trend {
+      font-size: 10px;
+      color: #2f855a;
+    }
+
+    /* SECCIONES GENÉRICAS */
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-headline {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .title-highlight {
+      display: inline-block;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .title-highlight::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 42px;
+      border-radius: 999px;
+      background: rgba(201, 147, 74, 0.7);
+    }
+
+    /* CARACTERÍSTICAS */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 18px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.08);
+      border-color: rgba(122, 163, 145, 0.7);
+    }
+
+    .feature-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .feature-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.85);
+      color: var(--muted);
+    }
+
+    .feature-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* GALERÍA DE CULTIVOS */
+    .crops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .crop-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .crop-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.18);
+    }
+
+    .crop-card img {
+      height: 210px;
+      width: 100%;
+    }
+
+    .crop-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .crop-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* PROCESO + ONBOARDING */
+    .process-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .process-steps {
+      background: var(--bg-card);
+      padding: 18px 18px 20px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(209, 204, 190, 0.9);
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 168, 148, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #ffffff;
+    }
+
+    .step-body-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .step-body-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .process-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .onboarding-panel {
+      background: radial-gradient(circle at top, #edf3ee, #ffffff 45%, #f4f1ea 100%);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(59, 93, 80, 0.2);
+      border: 1px solid rgba(181, 173, 155, 0.8);
+      position: relative;
+    }
+
+    .onboarding-label {
+      font-size: 11px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .onboarding-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .onboarding-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .onboarding-list {
+      list-style: none;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .onboarding-list li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .onboarding-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(122, 163, 145, 0.12);
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    /* SECCIÓN CUESTIONARIOS */
+    .questionnaires {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .questionnaires-intro-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .questionnaires-intro-text {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .questionnaires-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .questionnaires-list li {
+      margin-bottom: 4px;
+    }
+
+    details {
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      padding: 10px 12px;
+      background: #fbfaf7;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .question-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(201, 147, 74, 0.12);
+      color: var(--accent);
+    }
+
+    .question-body {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .question-body ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .question-body li {
+      margin-bottom: 4px;
+    }
+
+    .mini-form {
+      font-size: 13px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .mini-field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mini-field input,
+    .mini-field select {
+      border-radius: 10px;
+      border: 1px solid rgba(193, 187, 173, 0.9);
+      padding: 7px 9px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      background: rgba(250, 248, 243, 0.9);
+      transition: border 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .mini-field input:focus,
+    .mini-field select:focus {
+      border-color: var(--primary-soft);
+      box-shadow: 0 0 0 1px rgba(122, 163, 145, 0.4);
+      background: #ffffff;
+    }
+
+    .mini-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* CONTACTO */
+    .contact {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 20px 18px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .contact-text-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .contact-text-body {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-list li {
+      margin-bottom: 4px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(193, 187, 173, 0.9);
+      padding: 7px 9px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      background: rgba(250, 248, 243, 0.9);
+      transition: border 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary-soft);
+      box-shadow: 0 0 0 1px rgba(122, 163, 145, 0.4);
+      background: #ffffff;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .contact-disclaimer {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid rgba(224, 221, 213, 0.9);
+      padding-top: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero,
+      .process-layout,
+      .contact,
+      .questionnaires {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-panel {
+        order: -1;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .crops-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .features-grid,
+      .crops-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .page {
+        padding-inline: 14px;
+      }
+
+      .contact {
+        padding-inline: 14px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">A</div>
+        <div>
+          <div class="logo-text-title">AGROSELECT 360</div>
+          <div class="logo-text-sub">Reclutamiento especializado para personal de campo</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#caracteristicas">Características</a>
+        <a href="#cultivos">Cultivos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#cuestionarios">Cuestionarios</a>
+        <a href="#contacto" class="btn btn-ghost">Solicitar demo</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <div class="badge">
+            <div class="badge-dot"></div>
+            Talento para mandarina, palta y arándano
+          </div>
+          <h1>
+            Recluta cuadrillas de campo <span>rápido, ordenado y seguro</span>.
+          </h1>
+          <p class="hero-subtitle">
+            AGROSELECT 360 es la plataforma creada para empresas agroindustriales que necesitan
+            contratar personal de campo para cosecha, raleo, poda, selección y packing en cultivos como
+            mandarina, palta y arándano, con filtros por competencias agrícolas y evaluaciones digitales.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">
+              Agendar una demo
+              <span>→</span>
+            </a>
+            <a href="#caracteristicas" class="btn btn-ghost">
+              Ver cómo funciona
+            </a>
+          </div>
+          <p class="hero-note">
+            <strong>Menos desorden en el reclutamiento</strong> y <strong>más foco en la campaña de campo</strong>.
+          </p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-label">Reducción del tiempo de contratación</div>
+              <div class="stat-value">hasta 40%</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Cuadrillas organizadas por campaña</div>
+              <div class="stat-value">+500 equipos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL DE INDICADORES / DASHBOARD -->
+        <aside class="hero-panel" aria-label="Panel de indicadores AGROSELECT 360">
+          <div class="hero-panel-header">
+            <div class="hero-panel-title">Dashboard de reclutamiento en campo</div>
+            <div class="hero-panel-pill">Campaña actual · Mandarina</div>
+          </div>
+
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <span>Filtrado automático por competencias agrícolas</span>
+              <div class="small-tag">
+                Experiencia en cosecha de cítricos, manejo de tijeras de poda, selección de fruta y resistencia a jornadas de campo.
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <span>Banco de talento estacional</span>
+              <div class="small-tag">
+                Historial de desempeño por campaña en mandarina, palta y arándano para recontratar a los mejores equipos.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-metrics">
+            <div class="metric-card">
+              <div class="metric-label">Postulantes filtrados hoy</div>
+              <div class="metric-value">152</div>
+              <div class="metric-trend">+23% vs. ayer</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Entrevistas programadas</div>
+              <div class="metric-value">42</div>
+              <div class="metric-trend">Automatizadas</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tiempo medio de cobertura</div>
+              <div class="metric-value">3.8 días</div>
+              <div class="metric-trend">↓ optimizado</div>
+            </div>
+          </div>
+
+          <div class="small-tag">
+            Evaluaciones digitales, programación automatizada y seguimiento del proceso de selección de campo en un solo panel.
+          </div>
+        </aside>
+      </section>
+
+      <!-- CARACTERÍSTICAS PRINCIPALES -->
+      <section id="caracteristicas">
+        <div class="section-headline">
+          <div>
+            <h2 class="section-title">
+              <span class="title-highlight">Características del servicio innovador</span>
+            </h2>
+            <p class="section-subtitle">
+              AGROSELECT 360 reúne todo lo que necesitas para reclutar, evaluar y ordenar al personal
+              operativo, técnico y administrativo del campo y planta agroindustrial.
+            </p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <!-- Filtrado automático por competencias agrícolas -->
+          <article class="feature-card">
+            <div class="feature-tag">Reclutamiento inteligente</div>
+            <h3 class="feature-title">Filtrado por competencias agrícolas reales</h3>
+            <p class="feature-text">
+              Filtra postulantes según su experiencia comprobada en labores específicas: cosecha de mandarina,
+              poda de palta, cosecha de arándano, selección en línea, manejo de bandejas y más.
+            </p>
+            <div class="feature-chip">
+              <span class="feature-chip-dot"></span>
+              Enfócate en quienes realmente saben trabajar el campo
+            </div>
+          </article>
+
+          <!-- Banco de talento estacional -->
+          <article class="feature-card">
+            <div class="feature-tag">Campañas ordenadas</div>
+            <h3 class="feature-title">Banco de talento estacional con historial</h3>
+            <p class="feature-text">
+              Registra a tus mejores cuadrillas por campaña, con indicadores de puntualidad, productividad
+              y disciplina. Reincorpora rápidamente al personal que ya conoces.
+            </p>
+            <div class="feature-chip">
+              <span class="feature-chip-dot"></span>
+              Historial por cultivo, fundo y temporada
+            </div>
+          </article>
+
+          <!-- Evaluaciones digitales -->
+          <article class="feature-card">
+            <div class="feature-tag">Evaluaciones</div>
+            <h3 class="feature-title">Evaluaciones digitales adaptadas al campo</h3>
+            <p class="feature-text">
+              Aplica tests simples y didácticos sobre seguridad, uso de EPP, manejo de herramientas,
+              esfuerzo físico y comprensión de instrucciones en campo.
+            </p>
+            <div class="feature-chip">
+              <span class="feature-chip-dot"></span>
+              Evaluaciones desde celular o puntos fijos
+            </div>
+          </article>
+
+          <!-- Programación automatizada -->
+          <article class="feature-card">
+            <div class="feature-tag">Automatización</div>
+            <h3 class="feature-title">Programación automática de entrevistas</h3>
+            <p class="feature-text">
+              El sistema propone horarios, envía recordatorios y gestiona confirmaciones para entrevistas
+              individuales o convocatorias masivas en centros de acopio o fundos.
+            </p>
+            <div class="feature-chip">
+              <span class="feature-chip-dot"></span>
+              Menos llamadas y mensajes manuales
+            </div>
+          </article>
+
+          <!-- Panel dashboard -->
+          <article class="feature-card">
+            <div class="feature-tag">Indicadores</div>
+            <h3 class="feature-title">Dashboard de eficiencia del proceso</h3>
+            <p class="feature-text">
+              Visualiza tiempos de respuesta, fuentes de reclutamiento más efectivas, asistencia a convocatorias
+              y desempeño promedio por cuadrilla de campo.
+            </p>
+            <div class="feature-chip">
+              <span class="feature-chip-dot"></span>
+              KPIs pensados para jefes de campo y RRHH
+            </div>
+          </article>
+
+          <!-- Onboarding digital agrícola -->
+          <article class="feature-card">
+            <div class="feature-tag">Onboarding</div>
+            <h3 class="feature-title">Onboarding digital agrícola</h3>
+            <p class="feature-text">
+              Entrega virtual de reglamentos, protocolos de seguridad, rutas dentro del fundo
+              y videos cortos de inducción antes del primer día de trabajo.
+            </p>
+            <div class="feature-chip">
+              <span class="feature-chip-dot"></span>
+              Menos papeles, más claridad para el trabajador
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALERÍA DE CULTIVOS (MANDARINA, PALTA, ARÁNDANO) -->
+      <section id="cultivos">
+        <div class="section-headline">
+          <div>
+            <h2 class="section-title">
+              <span class="title-highlight">Reclutamiento orientado a cultivos clave</span>
+            </h2>
+            <p class="section-subtitle">
+              Diseñado pensando en la realidad de campos de mandarina, palta y arándano:
+              ritmos de cosecha, picos de demanda y perfiles específicos.
+            </p>
+          </div>
+        </div>
+
+        <div class="crops-grid">
+          <!-- Mandarina -->
+          <article class="crop-card">
+            <img src=.jpeg" alt="Campo de mandarina" />
+            <div class="crop-label">
+              <span class="crop-dot"></span>
+              Mandarina · Cosecha y selección de cítricos
+            </div>
+          </article>
+
+          <!-- Palta -->
+          <article class="crop-card">
+            <img src=.jpeg" alt="Campo de palta" />
+            <div class="crop-label">
+              <span class="crop-dot"></span>
+              Palta · Poda, cosecha y manejo en packing
+            </div>
+          </article>
+
+          <!-- Arándano -->
+          <article class="crop-card">
+            <img src= "C:\Users\HOUSE\Downloads\Nuevacarpeta.jpeg" alt="Campo de arándano" />
+            <div class="crop-label">
+              <span class="crop-dot"></span>
+              Arándano · Cosecha delicada y selección fina
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROCESO + ONBOARDING -->
+      <section id="proceso">
+        <div class="section-headline">
+          <div>
+            <h2 class="section-title">
+              <span class="title-highlight">Un proceso claro para tu equipo de campo</span>
+            </h2>
+            <p class="section-subtitle">
+              Desde la convocatoria hasta el primer día de trabajo en el campo, todo el flujo queda ordenado y visible en AGROSELECT 360.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-layout">
+          <!-- Pasos del proceso -->
+          <div class="process-steps">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div>
+                <div class="step-body-title">Definición del perfil de campo</div>
+                <p class="step-body-text">
+                  Crea perfiles para cosechadores, podadores, seleccionadores, supervisores de campo y personal de apoyo
+                  según cultivo y fundo.
+                </p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div>
+                <div class="step-body-title">Convocatoria y filtrado automático</div>
+                <p class="step-body-text">
+                  Publica la vacante y deja que el sistema filtre por experiencia en labores agrícolas, zonas cercanas y disponibilidad inmediata.
+                </p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div>
+                <div class="step-body-title">Evaluaciones digitales</div>
+                <p class="step-body-text">
+                  Los postulantes completan evaluaciones básicas sobre seguridad, esfuerzo físico y comprensión de instrucciones, desde el celular o módulos de registro.
+                </p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div>
+                <div class="step-body-title">Entrevistas y armado de cuadrillas</div>
+                <p class="step-body-text">
+                  El sistema programa entrevistas y te ayuda a armar cuadrillas por turno, lote o bloque, listas para iniciar campaña.
+                </p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">5</div>
+              <div>
+                <div class="step-body-title">Onboarding y seguimiento</div>
+                <p class="step-body-text">
+                  Envía inducciones digitales, registra asistencia y monitorea desempeño por persona y por cuadrilla durante la campaña.
+                </p>
+              </div>
+            </div>
+
+            <p class="process-note">
+              Todo adaptado al calendario agrícola, picos de demanda y rotación estacional de tu empresa.
+            </p>
+          </div>
+
+          <!-- Onboarding digital -->
+          <aside class="onboarding-panel" id="onboarding">
+            <div class="onboarding-label">Onboarding digital agrícola</div>
+            <h3 class="onboarding-title">Explica el campo antes de que lleguen al campo</h3>
+            <p class="onboarding-text">
+              Con los módulos de onboarding de AGROSELECT 360, cada trabajador de campo recibe la información clave
+              antes de subir al bus o ingresar al fundo.
+            </p>
+            <span class="onboarding-badge">Contenido personalizable por cultivo, fundo y puesto</span>
+            <ul class="onboarding-list">
+              <li>✓ Reglamentos internos, normas de convivencia y horarios.</li>
+              <li>✓ Protocolos de seguridad, uso de EPP y zonas restringidas.</li>
+              <li>✓ Videos cortos de cómo cosechar mandarina, palta o arándano.</li>
+              <li>✓ Firmas digitales de asistencia a inducción y compromiso.</li>
+              <li>✓ Reportes de quién recibió qué información y cuándo.</li>
+            </ul>
+            <p class="onboarding-text">
+              Así reduces errores en el campo, mejoras la seguridad y logras cuadrillas que entienden su trabajo desde el día uno.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CUESTIONARIOS -->
+      <section id="cuestionarios">
+        <div class="section-headline">
+          <div>
+            <h2 class="section-title">
+              <span class="title-highlight">Cuestionarios para preseleccionar a tu personal</span>
+            </h2>
+            <p class="section-subtitle">
+              Incluimos cuestionarios didácticos que te ayudan a conocer mejor a cada postulante
+              antes de llevarlo al campo. Preguntas claras y fáciles de responder.
+            </p>
+          </div>
+        </div>
+
+        <div class="questionnaires">
+          <div>
+            <h3 class="questionnaires-intro-title">Modelos de cuestionarios incluidos en la plataforma</h3>
+            <p class="questionnaires-intro-text">
+              Puedes usar nuestros cuestionarios base o crear los tuyos. La plataforma registra las respuestas
+              y las asocia al perfil de cada candidato.
+            </p>
+            <ul class="questionnaires-list">
+              <li>• Cuestionarios para <strong>experiencia agrícola</strong> (campo de mandarina, palta, arándano).</li>
+              <li>• Cuestionarios para <strong>seguridad y salud</strong> en el trabajo.</li>
+              <li>• Cuestionarios de <strong>actitud y responsabilidad</strong>.</li>
+            </ul>
+
+            <!-- Bloques didácticos con <details> -->
+            <details>
+              <summary>
+                <span class="question-pill">Preselección</span>
+                Preguntas sobre experiencia en campo
+              </summary>
+              <div class="question-body">
+                Ejemplos de preguntas:
+                <ul>
+                  <li>¿En qué cultivos has trabajado? (Mandarina, palta, arándano, otros)</li>
+                  <li>¿Cuántas campañas completas has trabajado en cosecha?</li>
+                  <li>¿Qué tipo de labores realizabas normalmente en el campo?</li>
+                  <li>¿Estás acostumbrado(a) a trabajar bajo el sol durante varias horas?</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <span class="question-pill">Seguridad</span>
+                Preguntas sobre uso de EPP y normas
+              </summary>
+              <div class="question-body">
+                Ejemplos de preguntas:
+                <ul>
+                  <li>¿Has recibido capacitación en seguridad y salud en el trabajo?</li>
+                  <li>¿Qué elementos de protección personal has utilizado antes?</li>
+                  <li>¿Qué harías si observas una situación de riesgo en el campo?</li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <span class="question-pill">Actitud</span>
+                Preguntas sobre responsabilidad y trabajo en equipo
+              </summary>
+              <div class="question-body">
+                Ejemplos de preguntas:
+                <ul>
+                  <li>¿Qué significa para ti llegar puntual al punto de embarque?</li>
+                  <li>¿Te sientes cómodo(a) trabajando en cuadrilla con un líder de equipo?</li>
+                  <li>¿Cómo reaccionas cuando hay presión por completar un lote de cosecha?</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- MINI FORMULARIO CUESTIONARIO (EJEMPLO) -->
+          <div>
+            <form class="mini-form">
+              <div class="mini-field">
+                <label for="tipo-puesto">Tipo de puesto a cubrir</label>
+                <select id="tipo-puesto" name="tipo-puesto">
+                  <option value="">Selecciona una opción</option>
+                  <option>Cosechador(a) de mandarina</option>
+                  <option>Cosechador(a) de palta</option>
+                  <option>Cosechador(a) de arándano</option>
+                  <option>Seleccionador(a) en packing</option>
+                  <option>Supervisor(a) de campo</option>
+                </select>
+              </div>
+              <div class="mini-field">
+                <label for="campanas">Campañas de experiencia en campo</label>
+                <input type="number" id="campanas" name="campanas" min="0" placeholder="Ej: 3 campañas completas" />
+              </div>
+              <div class="mini-field">
+                <label for="zona">Zona de residencia</label>
+                <input type="text" id="zona" name="zona" placeholder="Ej: Virú, Chao, Cañete, Olmos..." />
+              </div>
+              <div class="mini-field">
+                <label for="turno">Disponibilidad de turno</label>
+                <select id="turno" name="turno">
+                  <option value="">Selecciona una opción</option>
+                  <option>Turno mañana</option>
+                  <option>Turno tarde</option>
+                  <option>Turno completo</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary">
+                Guardar respuestas de ejemplo
+              </button>
+              <p class="mini-note">
+                Este cuestionario es un ejemplo didáctico. En la plataforma real, las respuestas se guardan
+                en el perfil de cada candidato para apoyar la decisión de reclutamiento.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO / DEMO -->
+      <section id="contacto">
+        <div class="section-headline">
+          <div>
+            <h2 class="section-title">
+              <span class="title-highlight">Agenda una demo de AGROSELECT 360</span>
+            </h2>
+            <p class="section-subtitle">
+              Cuéntanos cómo gestionas hoy el reclutamiento de personal de campo y te mostraremos
+              cómo ordenar todo el proceso en una sola plataforma.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div>
+            <h3 class="contact-text-title">Conversemos sobre tu próxima campaña</h3>
+            <p class="contact-text-body">
+              Completa el formulario y un asesor especializado en talento agroindustrial se pondrá en contacto
+              contigo para una demo enfocada en tus cultivos y zonas de operación.
+            </p>
+            <ul class="contact-list">
+              <li>• Diagnóstico rápido de tu proceso de reclutamiento actual.</li>
+              <li>• Propuesta de automatización para personal de campo y planta.</li>
+              <li>• Plan de implementación por campaña (mandarina, palta, arándano u otros).</li>
+            </ul>
+          </div>
+
+          <!-- FORMULARIO CON POSIBLE INTEGRACIÓN REAL -->
+          <form class="contact-form" method="post"
+                action="#">
+            <div class="field">
+              <label for="empresa">Empresa agroindustrial</label>
+              <input type="text" id="empresa" name="entry.empresa" placeholder="Nombre de la empresa" required />
+            </div>
+            <div class="field">
+              <label for="nombre">Nombre y apellido</label>
+              <input type="text" id="nombre" name="entry.nombre" placeholder="Persona de contacto" required />
+            </div>
+            <div class="field">
+              <label for="email">Correo corporativo</label>
+              <input type="email" id="email" name="entry.email" placeholder="correo@empresa.com" required />
+            </div>
+            <div class="field">
+              <label for="pais">País</label>
+              <select id="pais" name="entry.pais" required>
+                <option value="">Selecciona una opción</option>
+                <option>Perú</option>
+                <option>Chile</option>
+                <option>Colombia</option>
+                <option>México</option>
+                <option>Otro país de LATAM</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cultivo-principal">Cultivo principal</label>
+              <select id="cultivo-principal" name="entry.cultivo-principal">
+                <option value="">Selecciona una opción</option>
+                <option>Mandarina</option>
+                <option>Palta</option>
+                <option>Arándano</option>
+                <option>Varios cultivos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mensaje">¿Qué necesitas optimizar?</label>
+              <textarea id="mensaje" name="entry.mensaje" placeholder="Ejemplo: reducir tiempos de contratación de cuadrillas de cosecha, ordenar banco de talento estacional..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              Enviar solicitud de demo
+            </button>
+            <p class="contact-disclaimer">
+              Al enviar este formulario aceptas ser contactado para coordinar una demo de AGROSELECT 360.
+              Tus datos serán tratados de forma confidencial.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> AGROSELECT 360. Todos los derechos reservados.</span>
+      <span>Plataforma de reclutamiento para personal de campo en agroindustria.</span>
+    </footer>
+  </div>
+
+  <script>
+    // Actualiza el año del footer automáticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
